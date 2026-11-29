@@ -3,9 +3,13 @@ A minimalist, pixel-art HTTP 404 error experience featuring smart route recovery
 
 ## ✨ Features
 **Real 404 Status: Automatically shows a true "Not Found" error when someone lands on a broken link.
+
 **Pixel-Art Design: Clean retro look with sharp fonts and borders.
+
 **Smart Search: Suggests the correct pages if a user types a wrong URL.
+
 **Visitor Memory: Remembers how many times someone visits using browser storage.
+
 **Mini-Game: Includes a fun 1-minute "Packet Catch" game to play while lost.
 
 Works Everywhere: Fully responsive and easy to use with both touchscreens and keyboards.
