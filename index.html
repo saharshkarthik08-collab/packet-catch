@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page Not Found</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --surface: #ffffff;
+      --ink: #111111;
+      --muted: #57554e;
+      --border: #111111;
+      --accent: #e04f16;
+      --good: #15803d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Silkscreen", "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 500px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 2px;
+      box-shadow: 6px 6px 0 var(--border);
+      overflow: hidden;
+    }
+
+    /* Header & View Switcher */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.65rem 0.9rem;
+      border-bottom: 2px solid var(--border);
+      background: var(--bg);
+    }
+
+    .tabs {
+      display: inline-flex;
+      gap: 0.35rem;
+    }
+
+    .tab {
+      border: 2px solid transparent;
+      background: transparent;
+      font: inherit;
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding: 0.3rem 0.6rem;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    .tab[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+      box-shadow: 2px 2px 0 var(--border);
+    }
+
+    .sfx-btn {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.7rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    /* Views */
+    .view { padding: 1.25rem; }
+    .view[hidden] { display: none; }
+
+    .hero-404 {
+      font-family: "Press Start 2P", monospace;
+      font-size: clamp(2rem, 8vw, 2.75rem);
+      line-height: 1.1;
+      color: var(--accent);
+      text-shadow: 3px 3px 0 var(--border);
+      margin-bottom: 0.65rem;
+    }
+
+    .title {
+      font-family: "Press Start 2P", monospace;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      margin-bottom: 0.45rem;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-bottom: 1rem;
+    }
+
+    .path-pill {
+      display: inline-block;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      vertical-align: bottom;
+      padding: 0.1rem 0.4rem;
+      background: #fdf1ec;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Route Recovery */
+    .guess-box {
+      padding: 0.6rem 0.75rem;
+      margin-bottom: 0.85rem;
+      background: #eef7f1;
+      border: 2px solid var(--good);
+      font-size: 0.76rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .guess-box[hidden] { display: none; }
+
+    .guess-link {
+      color: var(--good);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border: 2px solid var(--border);
+      border-radius: 2px;
+      font: inherit;
+      font-size: 0.78rem;
+      background: var(--bg);
+      color: var(--ink);
+      margin-bottom: 0.55rem;
+    }
+
+    .route-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .route-chip {
+      padding: 0.25rem 0.55rem;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.72rem;
+      border-radius: 2px;
+    }
+
+    .route-chip:hover {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    /* Action Buttons */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 0.85rem;
+      border: 2px solid var(--border);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.75rem;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--border);
+      transition: transform 0.05s ease;
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--border);
+    }
+
+    .btn-primary { background: var(--ink); color: #ffffff; }
+    .btn-primary:hover { background: #292929; }
+
+    /* Micro-story Footer */
+    .story-bar {
+      padding-top: 0.75rem;
+      border-top: 2px dashed #ccc8be;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* Game View */
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0.7rem;
+      margin-bottom: 0.75rem;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      font-size: 0.74rem;
+    }
+
+    .arena {
+      position: relative;
+      min-height: 200px;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+
+    .arena-overlay {
+      padding: 1rem;
+      display: grid;
+      place-items: center;
+      gap: 0.7rem;
+      z-index: 2;
+    }
+
+    #g-canvas {
+      display: block;
+      width: 100%;
+      height: 200px;
+      touch-action: none;
+      cursor: ew-resize;
+    }
+
+    .hint { font-size: 0.7rem; color: var(--muted); }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <main class="card" aria-labelledby="page-title">
+    <header class="topbar">
+      <div class="tabs" role="tablist" aria-label="404 views">
+        <button type="button" id="tab-lost" class="tab" role="tab" aria-selected="true" aria-controls="view-lost">LOST</button>
+        <button type="button" id="tab-play" class="tab" role="tab" aria-selected="false" aria-controls="view-play">PLAY</button>
+      </div>
+      <button type="button" id="sfx-toggle" class="sfx-btn" aria-pressed="false">SFX: OFF</button>
+    </header>
+
+    <!-- VIEW 1: Wayfinding & Micro-Story -->
+    <section id="view-lost" class="view" role="tabpanel" aria-labelledby="tab-lost">
+      <div class="hero-404" aria-hidden="true">404</div>
+      <h1 id="page-title" class="title">PACKET LOST IN TRANSIT</h1>
+      <p class="sub">No page exists at <span id="bad-path" class="path-pill">/lost</span>. Let’s route you back.</p>
+
+      <div id="guess-box" class="guess-box" hidden>
+        <span>DID YOU MEAN <a id="guess-link" class="guess-link" href="/">/</a>?</span>
+        <a id="guess-go" class="route-chip" href="/">GO →</a>
+      </div>
+
+      <label for="route-filter" class="sr-only">Filter known routes</label>
+      <input id="route-filter" class="search-input" type="search" placeholder="FILTER ROUTES (/about, /work...)" autocomplete="off" />
+      <nav id="route-list" class="route-list" aria-label="Known site routes"></nav>
+
+      <div class="actions">
+        <a href="/" class="btn btn-primary">← HOME</a>
+        <button type="button" id="go-back" class="btn">↩ BACK</button>
+        <button type="button" id="jump-play" class="btn">▶ PLAY 60S</button>
+      </div>
+
+      <p id="visit-note" class="story-bar">VISIT #1 • LOGGED IN THE ARCHIVE.</p>
+    </section>
+
+    <!-- VIEW 2: Packet Catch Mini-Game -->
+    <section id="view-play" class="view" role="tabpanel" aria-labelledby="tab-play" hidden>
+      <div class="hud">
+        <span>TIME <strong id="g-time">60</strong>S</span>
+        <span>SCORE <strong id="g-score">0</strong></span>
+        <span>BEST <strong id="g-best">0</strong></span>
+      </div>
+
+      <div id="g-arena" class="arena">
+        <canvas id="g-canvas" hidden aria-label="Packet Catch arcade screen"></canvas>
+        <div id="g-overlay" class="arena-overlay">
+          <p class="sub">PACKET CATCH (60S)<br>Catch green <strong>200</strong>s. Dodge red <strong>404</strong>s.</p>
+          <button type="button" id="g-start" class="btn btn-primary">START ROUND</button>
+          <span class="hint">DRAG OR USE ← / → KEYS</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="live" class="sr-only" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const ROUTES = ["/", "/about", "/work", "/blog", "/contact"];
+      const STORE_KEY = "pixel_404_v2";
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const path = window.location.pathname || "/lost";
+
+      // Load persistent visit & high-score state safely
+      let data = { visits: 0, best: 0, seen: [] };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+        if (saved && typeof saved === "object") data = { ...data, ...saved };
+      } catch (_) {}
+      data.visits += 1;
+      if (!data.seen.includes(path)) data.seen.push(path);
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch (_) {}
+
+      // Initialize Lost view UI
+      document.getElementById("bad-path").textContent = path;
+      document.getElementById("g-best").textContent = data.best;
+
+      const notes = [
+        `VISIT #1 • LOGGED ${path} IN THE ARCHIVE.`,
+        `VISIT #2 • YOU CAME BACK. THE SHELF REMEMBERS.`,
+        `VISIT #${data.visits} • REGULAR AT DEPT. 404.`
+      ];
+      document.getElementById("visit-note").textContent = notes[Math.min(data.visits - 1, notes.length - 1)];
+
+      // Levenshtein closest-route matcher
+      const dist = (a, b) => {
+        const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+        for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+        for (let i = 1; i <= a.length; i++) {
+          for (let j = 1; j <= b.length; j++) {
+            dp[i][j] = a[i - 1] === b[j - 1]
+              ? dp[i - 1][j - 1]
+              : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+          }
+        }
+        return dp[a.length][b.length];
+      };
+
+      const cleanPath = path.toLowerCase().replace(/\/+$/, "") || "/";
+      let bestRoute = null, bestScore = Infinity;
+      for (const r of ROUTES) {
+        if (r === "/") continue;
+        const d = dist(cleanPath, r);
+        if (d < bestScore) { bestScore = d; bestRoute = r; }
+      }
+      if (bestRoute && bestScore <= 4) {
+        document.getElementById("guess-box").hidden = false;
+        const gl = document.getElementById("guess-link");
+        const gg = document.getElementById("guess-go");
+        gl.textContent = bestRoute;
+        gl.href = bestRoute;
+        gg.href = bestRoute;
+      }
+
+      // Render & filter known routes
+      const routeList = document.getElementById("route-list");
+      const renderRoutes = (q = "") => {
+        const term = q.trim().toLowerCase();
+        const matches = ROUTES.filter((r) => r.includes(term));
+        routeList.innerHTML = matches.length
+          ? matches.map((r) => `<a class="route-chip" href="${r}">${r}</a>`).join("")
+          : `<span class="hint">NO MATCHING ROUTES</span>`;
+      };
+      renderRoutes();
+      document.getElementById("route-filter").addEventListener("input", (e) => renderRoutes(e.target.value));
+
+      document.getElementById("go-back").addEventListener("click", () => {
+        if (window.history.length > 1) window.history.back();
+        else window.location.href = "/";
+      });
+
+      // Optional 8-bit square-wave SFX
+      let sfxOn = false;
+      let audioCtx = null;
+      const sfxBtn = document.getElementById("sfx-toggle");
+
+      const beep = (freq, dur) => {
+        if (!sfxOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "square";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        } catch (_) {}
+      };
+
+      sfxBtn.addEventListener("click", () => {
+        sfxOn = !sfxOn;
+        sfxBtn.textContent = sfxOn ? "SFX: ON" : "SFX: OFF";
+        sfxBtn.setAttribute("aria-pressed", String(sfxOn));
+        if (sfxOn) beep(660, 0.05);
+      });
+
+      // View switcher
+      const tabLost = document.getElementById("tab-lost");
+      const tabPlay = document.getElementById("tab-play");
+      const viewLost = document.getElementById("view-lost");
+      const viewPlay = document.getElementById("view-play");
+
+      const switchView = (mode) => {
+        const isPlay = mode === "play";
+        tabLost.setAttribute("aria-selected", String(!isPlay));
+        tabPlay.setAttribute("aria-selected", String(isPlay));
+        viewLost.hidden = isPlay;
+        viewPlay.hidden = !isPlay;
+        if (isPlay) resizeCanvas();
+      };
+      tabLost.addEventListener("click", () => switchView("lost"));
+      tabPlay.addEventListener("click", () => switchView("play"));
+      document.getElementById("jump-play").addEventListener("click", () => switchView("play"));
+
+      // Packet Catch Game
+      const canvas = document.getElementById("g-canvas");
+      const ctx2d = canvas.getContext("2d");
+      const overlay = document.getElementById("g-overlay");
+      const timeEl = document.getElementById("g-time");
+      const scoreEl = document.getElementById("g-score");
+      const liveEl = document.getElementById("live");
+
+      let active = false, time = 60, score = 0, timer = null, raf = null;
+      let cw = 440, ch = 200, paddleX = 220, paddleW = 68, paddleH = 12;
+      let items = [], spawnAcc = 0, lastTs = 0, flash = 0;
+      const keysHeld = { left: false, right: false };
+
+      const resizeCanvas = () => {
+        const rect = document.getElementById("g-arena").getBoundingClientRect();
+        cw = Math.max(260, Math.floor(rect.width || 440));
+        ch = 200;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = cw * dpr;
+        canvas.height = ch * dpr;
+        ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+        paddleX = Math.max(paddleW / 2, Math.min(cw - paddleW / 2, paddleX));
+      };
+      window.addEventListener("resize", () => { if (!viewPlay.hidden) resizeCanvas(); });
+
+      const drawFrame = () => {
+        ctx2d.clearRect(0, 0, cw, ch);
+
+        // Subtle pixel grid backdrop
+        ctx2d.fillStyle = "#e8e5dc";
+        for (let gx = 16; gx < cw; gx += 24) {
+          for (let gy = 16; gy < ch; gy += 24) ctx2d.fillRect(gx, gy, 2, 2);
+        }
+
+        // Hit flash border
+        if (flash > 0) {
+          ctx2d.strokeStyle = flash > 1 ? "#15803d" : "#e04f16";
+          ctx2d.lineWidth = 4;
+          ctx2d.strokeRect(2, 2, cw - 4, ch - 4);
+        }
+
+        // Falling packets (200 OK vs 404)
+        ctx2d.font = 'bold 10px "Press Start 2P", monospace';
+        ctx2d.textAlign = "center";
+        ctx2d.textBaseline = "middle";
+        for (const it of items) {
+          const x = Math.round(it.x - it.w / 2), y = Math.round(it.y - it.h / 2);
+          ctx2d.fillStyle = "#111111";
+          ctx2d.fillRect(x + 2, y + 2, it.w, it.h);
+          ctx2d.fillStyle = it.bad ? "#fdf1ec" : "#eef7f1";
+          ctx2d.fillRect(x, y, it.w, it.h);
+          ctx2d.strokeStyle = it.bad ? "#e04f16" : "#15803d";
+          ctx2d.lineWidth = 2;
+          ctx2d.strokeRect(x, y, it.w, it.h);
+          ctx2d.fillStyle = it.bad ? "#e04f16" : "#15803d";
+          ctx2d.fillText(it.bad ? "404" : "200", Math.round(it.x), Math.round(it.y) + 1);
+        }
+
+        // Router Paddle
+        const px = Math.round(paddleX - paddleW / 2), py = ch - 22;
+        ctx2d.fillStyle = "#111111";
+        ctx2d.fillRect(px, py, paddleW, paddleH);
+        ctx2d.fillStyle = "#e04f16";
+        ctx2d.fillRect(px + 6, py + 4, 6, 4);
+        ctx2d.fillStyle = "#22c55e";
+        ctx2d.fillRect(px + 16, py + 4, 6, 4);
+        ctx2d.fillRect(px + 26, py + 4, 6, 4);
+      };
+
+      const step = (ts) => {
+        if (!active) return;
+        const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
+        lastTs = ts;
+        if (flash > 0) flash = Math.max(0, flash - dt * 5);
+
+        const speed = 340;
+        if (keysHeld.left) paddleX -= speed * dt;
+        if (keysHeld.right) paddleX += speed * dt;
+        paddleX = Math.max(paddleW / 2 + 4, Math.min(cw - paddleW / 2 - 4, paddleX));
+
+        spawnAcc += dt;
+        const interval = reducedMotion ? 0.62 : 0.44;
+        if (spawnAcc >= interval) {
+          spawnAcc = 0;
+          const bad = Math.random() < 0.42;
+          const w = 44, h = 20;
+          items.push({
+            x: 28 + Math.random() * (cw - 56),
+            y: -12,
+            w, h, bad,
+            vy: (reducedMotion ? 115 : 155) + Math.random() * 65
+          });
+        }
+
+        const py = ch - 22;
+        for (let i = items.length - 1; i >= 0; i--) {
+          const it = items[i];
+          it.y += it.vy * dt;
+
+          const hitX = Math.abs(it.x - paddleX) <= (it.w + paddleW) / 2;
+          const hitY = it.y + it.h / 2 >= py && it.y - it.h / 2 <= py + paddleH;
+          if (hitX && hitY) {
+            if (it.bad) {
+              score = Math.max(0, score - 2);
+              flash = 0.8;
+              beep(185, 0.08);
+            } else {
+              score += 1;
+              flash = 1.8;
+              beep(784, 0.05);
+            }
+            scoreEl.textContent = score;
+            items.splice(i, 1);
+            continue;
+          }
+          if (it.y - it.h / 2 > ch) items.splice(i, 1);
+        }
+
+        drawFrame();
+        raf = requestAnimationFrame(step);
+      };
+
+      const startRound = () => {
+        resizeCanvas();
+        active = true; time = 60; score = 0; items = []; spawnAcc = 0.35; flash = 0;
+        paddleX = cw / 2;
+        timeEl.textContent = time; scoreEl.textContent = score;
+        overlay.hidden = true;
+        canvas.hidden = false;
+        beep(523, 0.06);
+        liveEl.textContent = "Packet Catch started. 60 seconds.";
+        clearInterval(timer);
+        cancelAnimationFrame(raf);
+        lastTs = performance.now();
+        raf = requestAnimationFrame(step);
+        timer = setInterval(() => {
+          timeEl.textContent = --time;
+          if (time <= 0) finishRound();
+        }, 1000);
+      };
+
+      const finishRound = () => {
+        active = false;
+        clearInterval(timer);
+        cancelAnimationFrame(raf);
+        canvas.hidden = true;
+        overlay.hidden = false;
+        beep(659, 0.12);
+
+        if (score > data.best) {
+          data.best = score;
+          document.getElementById("g-best").textContent = score;
+          try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch (_) {}
+        }
+
+        const pass = `404 PACKET PASS • ${path} • SCORE: ${score} (BEST: ${data.best})`;
+        overlay.innerHTML = `
+          <div style="font-size:0.74rem;line-height:1.5;"><strong>SHIFT OVER</strong><br>${pass}</div>
+          <div style="display:flex;gap:0.5rem;">
+            <button type="button" id="g-copy" class="btn">COPY PASS</button>
+            <button type="button" id="g-again" class="btn btn-primary">AGAIN</button>
+          </div>`;
+        liveEl.textContent = `Shift over. Final score ${score}.`;
+
+        document.getElementById("g-again").addEventListener("click", startRound);
+        document.getElementById("g-copy").addEventListener("click", (e) => {
+          const ta = Object.assign(document.createElement("textarea"), { value: pass });
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); e.target.textContent = "COPIED!"; } catch (_) {}
+          document.body.removeChild(ta);
+        });
+      };
+
+      const setPaddleFromClientX = (clientX) => {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width) return;
+        const relX = ((clientX - rect.left) / rect.width) * cw;
+        paddleX = Math.max(paddleW / 2 + 4, Math.min(cw - paddleW / 2 - 4, relX));
+      };
+
+      canvas.addEventListener("pointermove", (e) => { if (active) setPaddleFromClientX(e.clientX); });
+      canvas.addEventListener("pointerdown", (e) => { if (active) setPaddleFromClientX(e.clientX); });
+
+      document.getElementById("g-start").addEventListener("click", startRound);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft" || e.key.toLowerCase() === "a") keysHeld.left = true;
+        if (e.key === "ArrowRight" || e.key.toLowerCase() === "d") keysHeld.right = true;
+      });
+      document.addEventListener("keyup", (e) => {
+        if (e.key === "ArrowLeft" || e.key.toLowerCase() === "a") keysHeld.left = false;
+        if (e.key === "ArrowRight" || e.key.toLowerCase() === "d") keysHeld.right = false;
+      });
+    })();
+  </script>
+</body>
+</html>
