@@ -2,11 +2,13 @@
 A minimalist, pixel-art HTTP 404 error experience featuring smart route recovery, multi-visit micro-stories, retro 8-bit sound effects, and an interactive 1-minute **Packet Catch** arcade mini-game. Built for the 24-hour challenge.
 
 ## ✨ Features
-- **True HTTP 404 Status:** Automatically serves a 404 Not Found status code when hosted on static platforms like GitHub Pages, Vercel, or Netlify.
-- **Swiss-Pixel Design:** Styled with crisp pixel fonts (`Press Start 2P` & `Silkscreen`) and sharp ink borders.
-- **Smart Wayfinding:** Features Levenshtein route matching ("Did you mean...?") and instant path filtering.
-- **Multi-Visit Micro-Story:** Adapts across visits (`Visit #1`, `Visit #2`, `Visit #3+`) using `localStorage`.
-- **Packet Catch Mini-Game:** A responsive 1-minute arcade challenge where players steer a router paddle to catch green `200` packets and dodge red `404` glitches.
+**Real 404 Status: Automatically shows a true "Not Found" error when someone lands on a broken link.
+**Pixel-Art Design: Clean retro look with sharp fonts and borders.
+**Smart Search: Suggests the correct pages if a user types a wrong URL.
+**Visitor Memory: Remembers how many times someone visits using browser storage.
+**Mini-Game: Includes a fun 1-minute "Packet Catch" game to play while lost.
+
+Works Everywhere: Fully responsive and easy to use with both touchscreens and keyboards.
 - 
   # 🚀 How to Run Locally
 
